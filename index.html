@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>M³ESR: Adaptive Context Matters: Understanding and Optimizing Multi-Modal Priors for Image Super-Resolution</title>
+    <meta name="description" content="M³ESR uses uncertainty-aware dynamic MoE fusion and timestep-aware modality temperature scheduling for image super-resolution. AAAI 2027, Peking University.">
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap"
+        rel="stylesheet">
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<!-- Title -->
+<section class="hero">
+
+    <h1>
+        Adaptive Context Matters: Understanding and
+        <br>
+        Optimizing Multi-Modal Priors for
+        <br>
+        Image Super-Resolution
+    </h1>
+
+
+    <div class="authors">
+        <a href="https://pku-jamesluo.github.io/">Jinyi Luo</a>,
+        <a href="https://liuminghao.com.cn/">Minghao Liu</a>,
+        <a href="https://lyf1212.github.io/">Yifan Li</a>,
+        <a href="https://calvinxiaocao.github.io/">Yu Cao</a>,
+        <a href="http://39.96.165.147/people/liujiaying.html">Jiaying Liu</a><sup>*</sup>
+    </div>
+
+
+    <div class="affiliation">
+     Wangxuan Institute of Computer Technology,
+    Peking University
+    <br>
+        Accepted by AAAI Conference on Artificial Intelligence (AAAI 2027)
+    <br>
+    <small>* Corresponding author</small>
+    </div>
+
+    <div class="buttons">
+        <a class="button" href="assets/M3ESR.pdf" target="_blank" rel="noopener noreferrer">
+            📄 Paper
+        </a>
+        <!-- Replace this span with a link once the code repository is public. -->
+        <span class="button" aria-disabled="true">◉ Code (Coming Soon)</span>
+    </div>
+
+</section>
+
+
+
+
+<!-- Abstract -->
+
+<section>
+
+<h2>
+Abstract
+</h2>
+
+<div class="divider"></div>
+
+
+<p class="abstract">
+Super-resolution (SR) is a severely ill-posed problem with inherent ambiguity. Although recent semantic-guided and multi-modal SR methods exploit large models or external priors to enhance semantic alignment, the effective utilization and coordination of heterogeneous modalities remain challenging. We propose the <strong>Multi-Modal Mixture-of-Experts Super-Resolution framework (M<sup>3</sup>ESR)</strong>, which combines complementary guidance through uncertainty-aware dynamic modality fusion. An uncertainty-aware spatially dynamic modality weighting module and a timestep-aware modality temperature scheduling mechanism adapt guidance across image regions and diffusion timesteps. Extensive experiments demonstrate improved reconstruction quality and semantic consistency.
+</p>
+
+
+</section>
+
+
+<!-- Method -->
+
+<section class="framework-section">
+    <h2>Framework</h2>
+    <div class="divider"></div>
+
+    <div class="teaser-container">
+        <!-- IMAGE SLOT: overwrite assets/m3esr_framework.png with the overall framework figure. -->
+        <div class="framework-image">
+            <img class="teaser" src="assets/m3esr_framework.png" alt="Overview of the M³ESR framework">
+        </div>
+        <div class="carousel-caption">
+            <span>Overview of the Multi-Modal Mixture-of-Experts Super-Resolution framework (M<sup>3</sup>ESR).</span>
+        </div>
+    </div>
+
+    <p>The main components of our method are:</p>
+    <ul>
+        <li><strong>Multi-Modal Fusion Framework for Image Super-Resolution</strong></li>
+        <li><strong>Uncertainty-Aware Spatial Dynamic Modality Weighting</strong></li>
+        <li><strong>Timestep-Aware Modality Temperature Scheduling</strong></li>
+    </ul>
+</section>
+
+<section class="modality-section">
+    <h2>Adaptive Modality Weighting and Timestep Scheduling</h2>
+    <div class="divider"></div>
+
+    <p>Modality contributions vary across image regions and diffusion timesteps. We therefore introduce uncertainty-aware modality weighting for spatial adjustment and timestep-aware temperature scheduling for temporal adjustment.</p>
+
+    <div class="teaser-container">
+        <!-- IMAGE SLOT: overwrite assets/m3esr_weighting.png with the method block diagram to be provided. -->
+        <img class="teaser" src="assets/m3esr_weighting.png" alt="Method block for adaptive modality weighting and timestep scheduling">
+    </div>
+
+    <div class="fusion-panel">
+        <h3>Adaptive Modality Fusion</h3>
+        <div class="weights-layout">
+        <div class="weights-description">
+            <p>Our method assigns modality weights according to guidance accuracy and the amount of useful information in each region. Inaccurate cues receive lower weights, while accurate, informative cues receive higher weights.</p>
+            <p>For example, the router downweights misclassified segmentation regions and emphasizes informative edge regions.</p>
+        </div>
+        <figure class="weights-figure">
+            <!-- Paper Figure 4, rendered from page 5 of the supplied final PDF. -->
+            <img src="assets/m3esr_routing.png" alt="Modality weights: misclassified segmentation regions receive lower weights and informative edge regions receive higher weights">
+            <figcaption class="carousel-caption">Weights adapt to local modality contributions.</figcaption>
+        </figure>
+        </div>
+    </div>
+</section>
+
+
+<!-- Results -->
+<section>
+    <h2>Results</h2>
+    <div class="divider"></div>
+
+<p>We evaluate 4× super-resolution on DIV2K-val (synthetic degradation) and ScreenSR (real-world degradation), using full-reference and no-reference image quality metrics.</p>
+<p>
+M<sup>3</sup>ESR achieves the best results on five of the six metrics on DIV2K and four of the six metrics on ScreenSR among the compared methods. Modality-reconstruction evaluation also shows improved semantic consistency, with the best segmentation mAcc/mIoU and edge Boundary-F1 scores.
+</p>
+
+<div class="results-slider quantitative-results">
+    <div class="carousel-wrapper">
+        <button class="carousel-button prev" aria-label="Previous tables">‹</button>
+        <div class="carousel-track">
+            <div class="carousel-item">
+                <div class="carousel-caption"><strong>DIV2K</strong><span>Quantitative comparison with synthetic degradation. Best and second-best results are bold and underlined, respectively.</span></div>
+                <img src="assets/m3esr_quantitative_div2k.png" alt="Paper Table 1, upper half: all methods and six metrics on DIV2K">
+            </div>
+            <div class="carousel-item">
+                <div class="carousel-caption"><strong>ScreenSR</strong><span>Quantitative comparison with real-world degradation. Best and second-best results are bold and underlined, respectively.</span></div>
+                <img src="assets/m3esr_quantitative_screensr.png" alt="Paper Table 1, lower half: all methods and six metrics on ScreenSR">
+            </div>
+            <div class="carousel-item">
+                <div class="carousel-caption"><strong>Semantic Consistency</strong><span>Segmentation, edge, and depth reconstruction compared with ground-truth guidance.</span></div>
+                <img src="assets/m3esr_semantic_consistency.png" alt="Paper Table 2: complete semantic consistency comparison">
+            </div>
+        </div>
+        <button class="carousel-button next" aria-label="Next tables">›</button>
+    </div>
+</div>
+
+<p>
+Qualitative comparisons show that M<sup>3</sup>ESR reconstructs finer details while maintaining semantic consistency.
+</p>
+
+<div class="results-slider qualitative-results">
+    <div class="carousel-wrapper">
+        <button class="carousel-button prev" aria-label="Previous cases">‹</button>
+        <div class="carousel-track">
+            <div class="carousel-item">
+                <img src="assets/m3esr_case_div2k.png" alt="Paper Figure 5, DIV2K case: flowers, including LR, ground truth and all compared methods">
+                <div class="carousel-caption"><strong>DIV2K: Flowers</strong><span>Qualitative comparison of M<sup>3</sup>ESR with other SR methods.</span></div>
+            </div>
+            <div class="carousel-item">
+                <img src="assets/m3esr_case_screensr.png" alt="Paper Figure 5, ScreenSR case: bread, including LR, ground truth and all compared methods">
+                <div class="carousel-caption"><strong>ScreenSR: Bread</strong><span>Qualitative comparison under real-world degradation.</span></div>
+            </div>
+        </div>
+        <button class="carousel-button next" aria-label="Next cases">›</button>
+    </div>
+</div>
+</section>
+
+
+<section class="citation-section">
+
+
+<h2>
+Citation
+</h2>
+
+
+<div class="divider"></div>
+
+
+
+<div class="citation-box">
+
+
+<button class="copy-button" onclick="copyBibtex()">
+Copy BibTeX
+</button>
+
+
+
+<pre id="bibtex">
+@inproceedings{luo2027adaptive,
+  title={Adaptive Context Matters: Understanding and Optimizing Multi-Modal Priors for Image Super-Resolution},
+  author={Luo, Jinyi and Liu, Minghao and Li, Yifan and Cao, Yu and Liu, Jiaying},
+  booktitle={AAAI Conference on Artificial Intelligence},
+  year={2027}
+}
+</pre>
+
+
+
+</div>
+
+
+</section>
+
+
+
+
+<footer>
+
+<div class="footer-content">
+
+    <a class="return-link" href="http://39.96.165.147/Projects.html">
+        Return to STRUCT Project Page
+    </a>
+
+
+    <div class="copyright">
+        Copyright © 2026 STRUCT
+    </div>
+
+</div>
+
+</footer>
+
+
+</div>
+
+<script>
+
+
+document.querySelectorAll('.results-slider').forEach(slider => {
+
+
+    const track = slider.querySelector('.carousel-track');
+
+    const items = slider.querySelectorAll('.carousel-item');
+
+    const prevButton = slider.querySelector('.carousel-button.prev');
+
+    const nextButton = slider.querySelector('.carousel-button.next');
+
+
+    let currentIndex = 0;
+
+
+
+    function updateCarousel(){
+
+        track.style.transform =
+        `translateX(-${currentIndex * 100}%)`;
+
+    }
+
+
+
+    nextButton.addEventListener('click', ()=>{
+
+
+        currentIndex++;
+
+
+        if(currentIndex >= items.length){
+
+            currentIndex = 0;
+
+        }
+
+
+        updateCarousel();
+
+
+    });
+
+
+
+
+    prevButton.addEventListener('click', ()=>{
+
+
+        currentIndex--;
+
+
+        if(currentIndex < 0){
+
+            currentIndex = items.length - 1;
+
+        }
+
+
+        updateCarousel();
+
+
+    });
+
+
+
+});
+
+function copyBibtex(){
+
+    const bibtex =
+    document.getElementById("bibtex").innerText;
+
+
+    navigator.clipboard.writeText(bibtex);
+
+
+    const button =
+    document.querySelector(".copy-button");
+
+
+    button.innerText = "Copied!";
+
+
+    setTimeout(()=>{
+
+        button.innerText = "Copy BibTeX";
+
+    },2000);
+
+}
+
+
+
+</script>
+
+</body>
+
+</html>

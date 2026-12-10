@@ -1,0 +1,644 @@
+body {
+
+    font-family:
+    "Google Sans",
+    Arial,
+    sans-serif;
+
+    background:white;
+
+    color:#24324a;
+
+}
+
+
+
+.container {
+
+    max-width:1100px;
+
+    margin:auto;
+
+    padding:50px 30px;
+
+}
+
+
+
+.hero {
+
+    text-align:center;
+
+    margin-bottom:100px;
+
+}
+
+
+
+h1 {
+
+
+    font-size:45px;
+
+    line-height:1.15;
+
+    font-weight:700;
+
+    color:#17233d;
+
+}
+
+
+
+.authors {
+
+    margin-top:35px;
+
+    font-size:22px;
+
+}
+
+
+
+.authors a {
+
+    color:#2459d6;
+
+    text-decoration:none;
+
+}
+
+
+
+.affiliation {
+
+    margin-top:25px;
+
+    font-size:22px;
+
+    line-height:1.5;
+
+}
+
+
+
+.buttons {
+
+    margin-top:35px;
+
+}
+
+
+
+.button {
+
+
+    display:inline-block;
+
+    background:#25344d;
+
+    color:white;
+
+
+    padding:15px 30px;
+
+    margin:10px;
+
+
+    border-radius:12px;
+
+
+    font-size:20px;
+
+    font-weight:500;
+
+    text-decoration:none;
+
+}
+
+
+
+.button:hover {
+
+    opacity:0.8;
+
+}
+
+
+
+h2 {
+
+    text-align:center;
+
+    font-size:42px;
+
+    margin-top:80px;
+
+    color:#24324a;
+
+}
+
+
+
+.divider {
+
+    width:100px;
+
+    height:5px;
+
+    background:#f06bb5;
+
+    margin:20px auto 40px;
+
+    border-radius:5px;
+
+}
+
+
+
+.abstract {
+
+
+    font-size:24px;
+
+    line-height:1.8;
+
+    color:#61738f;
+
+    text-align:justify;
+
+}
+
+
+
+.teaser,
+.figure {
+
+
+    width:100%;
+
+    margin-top:20px;
+
+    border-radius:10px;
+
+}
+
+
+
+p {
+
+    font-size:22px;
+
+    line-height:1.8;
+
+    color:#556b88;
+
+}
+
+
+
+table {
+
+
+    width:90%;
+
+    margin:40px auto;
+
+    border-collapse:collapse;
+
+    font-size:20px;
+
+}
+
+
+th,td {
+
+    border-bottom:1px solid #ddd;
+
+    padding:15px;
+
+    text-align:center;
+
+}
+
+
+
+
+footer {
+
+    text-align:center;
+
+    margin-top:100px;
+
+    color:#777;
+
+}
+results-slider {
+
+    width: 90%;
+    max-width: 1100px;
+    margin: 60px auto;
+
+}
+
+.results-slider + .results-slider {
+
+    margin-top: 50px;
+
+}
+
+
+.carousel-wrapper {
+
+    position: relative;
+    overflow: hidden;
+
+}
+
+
+/* image sliding track */
+
+.carousel-track {
+
+    display: flex;
+
+    transition: transform 0.5s ease-in-out;
+
+}
+
+
+
+/* each slide */
+
+.carousel-item {
+
+    min-width: 100%;
+
+    text-align: center;
+
+}
+
+
+
+.carousel-item img {
+
+    width: 100%;
+
+    max-height: 700px;
+
+    object-fit: contain;
+
+}
+
+
+
+/* caption */
+
+.carousel-caption {
+
+    margin-top: 10px;
+    margin-bottom: 10px;
+
+    font-size: 20px;
+
+    color: #555;
+
+    text-align: center;
+
+}
+
+
+.carousel-caption strong {
+
+    display: block;
+
+    font-size: 22px;
+
+    color: #222;
+
+    text-align: center;
+
+}
+
+
+
+/* arrows */
+
+.carousel-button {
+
+    position: absolute;
+
+    top: 42%;
+
+    transform: translateY(-50%);
+
+
+    border: none;
+
+    background: rgba(255,255,255,0.7);
+
+    color: #999;
+
+
+    font-size: 45px;
+
+    width: 45px;
+
+    height: 80px;
+
+    border-radius: 25px;
+
+
+    cursor: pointer;
+
+    z-index: 10;
+
+
+    transition: 0.2s;
+
+}
+
+
+.carousel-button:hover {
+
+    background: rgba(255,255,255,0.95);
+
+    color: #333;
+
+}
+
+
+
+.carousel-button.prev {
+
+    left: 10px;
+
+}
+
+
+
+.carousel-button.next {
+
+    right: 10px;
+
+}
+
+/* =========================
+   Citation Block
+   ========================= */
+
+
+.citation-section {
+
+    margin-top:100px;
+
+}
+
+
+
+.citation-box {
+
+    position:relative;
+
+    width:90%;
+
+    margin:40px auto;
+
+    background:#f8fafc;
+
+    border-radius:15px;
+
+    padding:35px 40px;
+
+
+    box-shadow:0 4px 15px rgba(0,0,0,0.08);
+
+}
+
+
+
+/* BibTeX code */
+
+.citation-box pre {
+
+    margin:0;
+
+    padding-top:35px;
+
+
+    font-family:
+    "Courier New",
+    monospace;
+
+
+    font-size:16px;
+
+    line-height:1.6;
+
+    color:#34445c;
+
+
+    white-space:pre-wrap;
+
+}
+
+
+
+/* Copy button */
+
+.copy-button {
+
+
+    position:absolute;
+
+
+    top:20px;
+
+    right:25px;
+
+
+    background:#25344d;
+
+    color:white;
+
+
+    padding:10px 22px;
+
+
+    border:none;
+
+    border-radius:12px;
+
+
+    font-size:16px;
+
+    font-weight:500;
+
+
+    cursor:pointer;
+
+
+    transition:0.2s;
+
+}
+
+
+
+.copy-button:hover {
+
+    opacity:0.8;
+
+}
+
+/* =========================
+   Footer
+   ========================= */
+
+
+footer {
+
+    margin-top:100px;
+
+    padding-bottom:40px;
+
+}
+
+
+
+.footer-content {
+
+    max-width:1100px;
+
+    margin:auto;
+
+    padding:0 30px;
+
+}
+
+
+
+.return-link {
+
+    display:inline-block;
+
+    color:#4374e7;
+
+    font-size:22px;
+
+    text-decoration:none;
+
+}
+
+
+
+.return-link:hover {
+
+    text-decoration:underline;
+
+}
+
+
+
+.copyright {
+
+    text-align:center;
+
+    margin-top:40px;
+
+    color:#777;
+
+}
+
+ul {
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    padding-left: 25px;
+}
+
+li {
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    margin-bottom: 12px;
+}
+
+p, ul li {
+    font-size:22px;
+    line-height:1.8;
+    color:#556b88;
+}
+
+
+/* Compact framework spacing and modality explanation layout. */
+.framework-section h2 { margin-top: 48px; }
+.framework-section .divider { margin-bottom: 12px; }
+.framework-image { aspect-ratio: 1280 / 548; overflow: hidden; }
+.framework-image .teaser {
+    display: block;
+    margin: 0;
+    transform: translateY(-3%);
+}
+.framework-section .carousel-caption { margin: 6px 0; }
+.framework-section > p { margin: 14px 0 8px; }
+.modality-section h2 { margin-top: 56px; }
+.weights-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+    align-items: center;
+    gap: 36px;
+    margin-top: 28px;
+}
+.weights-description p { margin: 0 0 16px; }
+.weights-description p:last-child { margin-bottom: 0; }
+.weights-figure { margin: 0; }
+.weights-figure img { display: block; width: 100%; height: auto; }
+@media (max-width: 760px) {
+    .weights-layout { grid-template-columns: 1fr; gap: 20px; }
+    .weights-figure { width: 100%; max-width: 480px; justify-self: center; }
+}
+
+/* Group the fusion title and explanation beneath the method diagram. */
+.fusion-panel {
+    margin-top: 44px;
+    padding: 24px 28px 28px;
+    background: #f5f4fa;
+    border: 1px solid #e8e5f0;
+    border-radius: 18px;
+}
+.fusion-panel h3 {
+    margin: 0 0 12px;
+    font-size: 24px;
+    line-height: 1.3;
+    text-align: center;
+    color: #17233d;
+}
+.fusion-panel .weights-layout { margin-top: 0; }
+@media (max-width: 760px) {
+    .fusion-panel { margin-top: 32px; padding: 20px 18px; }
+}
+
+/* Keep quantitative tables equally tall and qualitative slides equally sized. */
+.quantitative-results .carousel-item,
+.qualitative-results .carousel-item {
+    flex: 0 0 100%;
+    min-width: 0;
+}
+.quantitative-results .carousel-item img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: clamp(60px, calc(27vw - 20px), 300px);
+    max-height: none;
+    object-fit: contain;
+    margin: 0 auto;
+}
+.qualitative-results .carousel-item img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2024 / 660;
+    object-fit: contain;
+}
